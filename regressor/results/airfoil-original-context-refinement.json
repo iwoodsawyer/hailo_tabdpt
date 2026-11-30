@@ -1,0 +1,52 @@
+{
+  "estimator": "Original tabdpt.TabDPTRegressor; CPU, unmodified package",
+  "normalizer": "standard",
+  "context_reduction": "subsample",
+  "n_ensembles": 8,
+  "prediction_seed": 20261127,
+  "threshold": 0.9,
+  "training_rows": 933,
+  "validation_rows": 234,
+  "held_out_rows": 292,
+  "validation": [
+    {
+      "context_size": 128,
+      "r2": 0.8790869113255084,
+      "mae_dB": 1.5645033660627834,
+      "rmse_dB": 2.429197568353545,
+      "elapsed_seconds": 2.4200774000491947
+    },
+    {
+      "context_size": 144,
+      "r2": 0.891515521283584,
+      "mae_dB": 1.4909086507161455,
+      "rmse_dB": 2.300964844793784,
+      "elapsed_seconds": 2.5819824000354856
+    },
+    {
+      "context_size": 160,
+      "r2": 0.8956325388901266,
+      "mae_dB": 1.482940909622062,
+      "rmse_dB": 2.2568814112800215,
+      "elapsed_seconds": 2.721236699959263
+    },
+    {
+      "context_size": 176,
+      "r2": 0.907855230986626,
+      "mae_dB": 1.4118993394639754,
+      "rmse_dB": 2.1206135055716904,
+      "elapsed_seconds": 2.81148979999125
+    }
+  ],
+  "selected_context": 176,
+  "limitation": "Smallest tested context reaching validation threshold, not a universal minimum. Random source-row split is not unseen airfoil/test-condition validation.",
+  "held_out": {
+    "r2": 0.9296459758418423,
+    "mae_dB": 1.372929975326747,
+    "rmse_dB": 1.8449636037745447,
+    "context_size": 176,
+    "available_training_rows": 1167,
+    "elapsed_seconds": 4.78242120007053
+  },
+  "held_out_threshold_met": true
+}

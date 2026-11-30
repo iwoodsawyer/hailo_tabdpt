@@ -1,0 +1,64 @@
+{
+  "tasks": 128,
+  "queries": 384,
+  "backend": "hailo",
+  "device_id": "usb/001:002",
+  "backend_reason": "Hailo-10H detected",
+  "mae": 3.289473803093036,
+  "rmse": 4.431014152690371,
+  "r2": 0.7620531211154875,
+  "cpu_baseline": {
+    "mae": 2.4811062552034855,
+    "rmse": 3.5437391896831323,
+    "r2": 0.8478061017543402
+  },
+  "block1_input_saturation": {
+    "context_x": {
+      "clipped_values": 0,
+      "total_values": 10240
+    },
+    "context_y": {
+      "clipped_values": 0,
+      "total_values": 2048
+    },
+    "target_x": {
+      "clipped_values": 0,
+      "total_values": 1920
+    }
+  },
+  "block2_input_saturation": {
+    "rows": {
+      "clipped_values": 0,
+      "total_values": 5439488
+    },
+    "normalized_y": {
+      "clipped_values": 0,
+      "total_values": 2048
+    },
+    "mean_y": {
+      "clipped_values": 0,
+      "total_values": 128
+    },
+    "std_y": {
+      "clipped_values": 0,
+      "total_values": 128
+    }
+  },
+  "hardware_inference_seconds": 21.509979699971154,
+  "hardware_feature_min": [
+    0.6200000047683716,
+    245.0,
+    110.25,
+    3.5,
+    0.0
+  ],
+  "hardware_feature_scale": [
+    0.11999999731779099,
+    57.16666793823242,
+    36.75,
+    1.1666666269302368,
+    0.13333334028720856
+  ],
+  "limitation": "Only five of eight features; repeated query occurrences; held-out parameter combinations, not unseen building families.",
+  "dataset": "UCI Energy Efficiency (Ecotect simulations, not measured buildings)"
+}

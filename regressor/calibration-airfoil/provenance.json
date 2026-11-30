@@ -1,0 +1,69 @@
+{
+  "purpose": "Public-benchmark experimental HEF calibration; not deployment-representative",
+  "dataset": "UCI Airfoil Self-Noise",
+  "citation": "Brooks, T., Pope, D., & Marcolini, M. (1989). Airfoil Self-Noise. UCI Machine Learning Repository. https://doi.org/10.24432/C5VW2C",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_url": "https://archive.ics.uci.edu/static/public/291/airfoil+self+noise.zip",
+  "source_sha256": "74c75fd71783f1e6b71f8a622b993dc592897a97cd689c5090a07147a1b097b3",
+  "features": [
+    "frequency_Hz",
+    "attack_angle_degrees",
+    "chord_length_m",
+    "free_stream_velocity_m_per_s",
+    "displacement_thickness_m"
+  ],
+  "target": "scaled_sound_pressure_dB",
+  "source_rows": 1503,
+  "excluded_rows_outside_contract": 44,
+  "eligible_rows": 1459,
+  "calibration_pool_rows": 1167,
+  "evaluation_pool_rows": 292,
+  "calibration_tasks": 1024,
+  "evaluation_tasks": 128,
+  "seed": 20261113,
+  "preprocessing": "Raw physical units; no external normalization or clipping",
+  "sampling": "19 distinct rows per task; 16 context and 3 query. Tasks reuse rows within their own pool; calibration and evaluation pools are disjoint.",
+  "limitation": "Random row split is not a held-out airfoil/test-condition split; metrics are an experimental baseline, not a deployment accuracy claim.",
+  "feature_min": [
+    200.0,
+    0.0,
+    0.0254,
+    31.7,
+    0.000400682
+  ],
+  "feature_max": [
+    10000.0,
+    22.2,
+    0.3048,
+    71.3,
+    0.0584113
+  ],
+  "target_range": [
+    103.38,
+    140.987
+  ],
+  "calibration_input_shapes": {
+    "attention_probe/input_layer1": [
+      1024,
+      1,
+      16,
+      5
+    ],
+    "attention_probe/input_layer2": [
+      1024,
+      1,
+      16,
+      1
+    ],
+    "attention_probe/input_layer3": [
+      1024,
+      1,
+      3,
+      5
+    ]
+  },
+  "onnx_baseline_mae_dB": 5.305328845977783,
+  "onnx_baseline_rmse_dB": 6.566533088684082,
+  "context_mean_baseline_rmse_dB": 7.353978633880615
+}

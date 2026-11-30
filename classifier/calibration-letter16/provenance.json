@@ -1,0 +1,49 @@
+{
+  "dataset": "UCI Letter Recognition, Slate (1991), letters A through P",
+  "source": "https://doi.org/10.24432/C5ZP40",
+  "license": "CC BY 4.0",
+  "source_sha256": "2b89f3602cf768d3c8355267d2f13f2417809e101fc2b5ceee10db19a60de6e2",
+  "class_mapping": {
+    "A": 0,
+    "B": 1,
+    "C": 2,
+    "D": 3,
+    "E": 4,
+    "F": 5,
+    "G": 6,
+    "H": 7,
+    "I": 8,
+    "J": 9,
+    "K": 10,
+    "L": 11,
+    "M": 12,
+    "N": 13,
+    "O": 14,
+    "P": 15
+  },
+  "feature_indices_zero_based": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "features": [
+    "x-bar",
+    "y-bar",
+    "x2bar",
+    "y2bar",
+    "xybar"
+  ],
+  "seed": 20261127,
+  "source_rows": 12279,
+  "calibration_pool_rows": 9823,
+  "evaluation_pool_rows": 2456,
+  "calibration_tasks": 1024,
+  "evaluation_tasks": 128,
+  "sampling": "Stratified 80/20 source-row split; one context per class, three balanced queries, no duplicate rows per task; rows recur within pools.",
+  "onnx_sha256": "a17cecf6738aaa9b5f97af918f745ea8134a7f24f3e33ca30c2eac53b11a0e43",
+  "onnx_external_data_sha256": "8e0aa6b35a553d8c723608aaef429392569c69bc56f86723c0337505582d540a",
+  "onnx_evaluation_accuracy": 0.20833333333333334,
+  "limitation": "Experimental 16-letter, five-feature, one-example-per-class benchmark; repeated query rows, not unseen-dataset or deployment accuracy."
+}

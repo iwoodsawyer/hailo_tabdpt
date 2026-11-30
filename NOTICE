@@ -1,0 +1,29 @@
+TabDPT on Hailo-10H
+
+This project includes conversion and inference adaptations of TabDPT.
+Upstream: https://github.com/layer6ai-labs/TabDPT-inference
+Model: https://huggingface.co/Layer6/TabDPT
+Upstream code and model are distributed under Apache License 2.0.
+Changes include finite-input specialization, compiler-friendly attention,
+two-block regression export, calibration, hardware inference, and MATLAB demos.
+
+Bundled benchmark data retains its own license, not the software license.
+UCI Letter Recognition: Slate, D. (1991), https://doi.org/10.24432/C5ZP40
+UCI Airfoil Self-Noise: Brooks, T., Pope, D., & Marcolini, M. (1989),
+https://doi.org/10.24432/C5VW2C
+UCI Energy Efficiency: Tsanas, A. & Xifara, A. (2012),
+https://doi.org/10.24432/C51307
+These datasets are licensed CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
+Task arrays and subsets are adaptations; source citations, fingerprints,
+feature selections, and split details are preserved in provenance.json.
+
+Digits are derived from scikit-learn's copy of the CC BY 4.0 UCI Optical Recognition
+of Handwritten Digits dataset by Alpaydin and Kaynak:
+https://doi.org/10.24432/C50P49
+https://scikit-learn.org/stable/datasets/toy_dataset.html
+scikit-learn itself is licensed BSD-3-Clause.
+
+Hailo DFC, HailoRT, firmware, and MATLAB are separate dependencies subject
+to their respective terms. They are not bundled or relicensed by this project.
+No affiliation or endorsement by Hailo, MathWorks, or TabDPT's authors is implied.

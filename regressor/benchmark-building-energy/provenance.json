@@ -1,0 +1,68 @@
+{
+  "dataset": "UCI Energy Efficiency (Ecotect simulations, not measured buildings)",
+  "source": "https://doi.org/10.24432/C51307",
+  "source_url": "https://archive.ics.uci.edu/static/public/242/data.csv",
+  "license": "CC BY 4.0",
+  "citation": "Tsanas, A. & Xifara, A. (2012). Energy Efficiency. UCI Machine Learning Repository.",
+  "source_sha256": "db44dbe453acd464b5cf65be2fb01a28aa9c5b2630300e65fbe28cde35f5d96f",
+  "features": [
+    "Relative compactness",
+    "Wall area",
+    "Roof area",
+    "Overall height",
+    "Glazing area"
+  ],
+  "feature_indices": [
+    0,
+    2,
+    3,
+    4,
+    6
+  ],
+  "target": "Heating load (dataset units)",
+  "split": "60/20/20 by identical five-feature design groups; no group crosses pools",
+  "training_rows": 448,
+  "validation_rows": 184,
+  "test_rows": 136,
+  "validation_scores": {
+    "random": {
+      "mae": 2.0202031979958215,
+      "rmse": 2.6714534961987946,
+      "r2": 0.8854916789403946
+    },
+    "nearest": {
+      "mae": 1.5364390810330708,
+      "rmse": 2.0607213683825902,
+      "r2": 0.9345601603029604
+    }
+  },
+  "context_strategy": "nearest",
+  "held_out_cpu": {
+    "mae": 2.4811062552034855,
+    "rmse": 3.5437391896831323,
+    "r2": 0.8478061017543402
+  },
+  "context_mean_baseline": {
+    "mae": 7.831762791921695,
+    "rmse": 9.107896364823192,
+    "r2": -0.005332908272309034
+  },
+  "target_mean": 22.360223214285718,
+  "target_std": 10.725349933693323,
+  "feature_mean": [
+    0.7524107142857132,
+    324.625,
+    179.15625,
+    5.15625,
+    0.2410714285714297
+  ],
+  "feature_std": [
+    0.10866269513395797,
+    37.96935441905748,
+    44.68447323665682,
+    1.7474870350019769,
+    0.13745360998518497
+  ],
+  "adapted_onnx_max_difference": 0.0001773834228515625,
+  "limitation": "Only five of eight features; repeated query occurrences; held-out parameter combinations, not unseen building families."
+}

@@ -1,0 +1,2 @@
+quantization_param([attention_probe/matmul6], force_range_in=[0.0, 0.0403, -1.3846, 1.1052], force_range_index=[0,1])
+quantization_param([attention_probe/matmul10], force_range_in=[0.0, 0.0575, -0.9407, 1.1914], force_range_index=[0,1])

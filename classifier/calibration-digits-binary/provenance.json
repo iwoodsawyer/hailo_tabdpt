@@ -1,0 +1,28 @@
+{
+  "purpose": "Experimental public benchmark; not deployment-representative",
+  "dataset": "scikit-learn load_digits, classes 0 and 1",
+  "source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+  "tabdpt_example": "https://github.com/layer6ai-labs/TabDPT-inference/blob/main/examples/cls_example.py",
+  "sklearn_version": "1.9.1",
+  "source_canonical_sha256": "f6d9e39f37dc45d327f6db33428ee58970ccceabb2535a5c179de35886b70443",
+  "source_hash_encoding": "all float64 little-endian features in C order, then int64 little-endian labels",
+  "pixel_indices": [
+    19,
+    20,
+    27,
+    28,
+    36
+  ],
+  "preprocessing": "Five fixed row-major pixel columns; raw intensity values; labels unchanged",
+  "seed": 20261113,
+  "source_rows": 360,
+  "calibration_pool_rows": 288,
+  "evaluation_pool_rows": 72,
+  "calibration_tasks": 1024,
+  "evaluation_tasks": 128,
+  "sampling": "Stratified 80/20 source-row split; 19 distinct rows per task, 16 context and 3 queries; both classes in context. Rows recur within pools.",
+  "onnx_sha256": "7e2bb8caab008f760be16ea186afb87ccbee2298ef9bce94f9f2a1c5ee7ca4cf",
+  "onnx_external_data_sha256": "807d4b1f45d640399902ca4cf21ddb89493b2a1bd8e4da5367c71230cb318b02",
+  "onnx_evaluation_accuracy": 0.9713541666666666,
+  "limitations": "Binary subset and five selected pixels, not the upstream full digits example. Repeated query rows, no unseen-dataset or deployment accuracy claim. Model-internal normalization only; sklearn estimator preprocessing is not included."
+}

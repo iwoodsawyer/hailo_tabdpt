@@ -1,0 +1,15 @@
+{
+  "context": "SDK_QUANTIZED chained block 1 and block 2",
+  "held_out_tasks": 128,
+  "query_points": 384,
+  "baseline_mae_dB": 5.30532443523407,
+  "baseline_rmse_dB": 6.56652423111619,
+  "quantized_mae_dB": 5.723669370015462,
+  "quantized_rmse_dB": 6.945876098230175,
+  "prediction_mae_vs_baseline_dB": 1.1784016688664753,
+  "prediction_max_abs_error_vs_baseline_dB": 5.107872009277344,
+  "probability_sum_max_abs_error": 0.0831499695777893,
+  "probability_min": 0.0,
+  "borders_monotonic": true,
+  "limitation": "Repeated held-out benchmark rows; SDK emulation, not hardware or deployment validation."
+}

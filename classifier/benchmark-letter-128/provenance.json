@@ -1,0 +1,17 @@
+{
+  "kind": "letter16",
+  "features": "All sixteen UCI letter feature columns",
+  "normalization": null,
+  "onnx_sha256": "2592254b005c4a869269717407c38456e734147cf51afe4ec86b4e0ea8171da9",
+  "onnx_external_data_sha256": "aa3fbba238aa0cffb0f117086b04801ee6fce7ca51f59c58443c32f682d51dbb",
+  "calibration_tasks": 1024,
+  "evaluation_tasks": 128,
+  "context_rows": 128,
+  "queries": 4,
+  "features_per_row": 16,
+  "cpu": {
+    "accuracy": 0.744140625
+  },
+  "sampling": "132 distinct rows per task; held-out queries and calibration rows are disjoint; rows recur across tasks. Evaluation references and queries come from the held-out pool; letter contexts contain 8 rows per class.",
+  "limitation": "Experimental benchmark; not a deployment accuracy claim."
+}

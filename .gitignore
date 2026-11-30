@@ -1,0 +1,25 @@
+# Model binaries belong in GitHub releases, never in Git.
+*.hef
+*.har
+*.onnx
+*.onnx.data
+*.safetensors
+release-assets/
+/models/
+/matlab/onnxruntime/
+/matlab/onnxruntime-cuda/
+
+# Local environments, intermediate outputs, and runtime logs.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.mexw64
+*.dll
+*.log
+*.mat
+!matlab/fixtures/*.mat
+.pytest_cache/
+**/rebuild/
+.env
+.env.*

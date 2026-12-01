@@ -3,8 +3,8 @@
   "compiler": "Hailo DFC 5.4.0",
   "archives": {
     "tabdpt-hailo10h-hefs.zip": {
-      "sha256": "c6733a1481a652feb47131a57e44a82c687fa7e3d88b4d65617ce8373bda39a8",
-      "bytes": 335613596,
+      "sha256": "dac3a64007a6a8abc78a2a843e288bdf6e8af65abf67445274bd5ac13735d5e4",
+      "bytes": 383020323,
       "files": {
         "LICENSE": {
           "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
@@ -85,6 +85,18 @@
         "models/classifier/128_4_16/hailo10h/tabdpt_v1_3_classifier_c16_r128_q4_f16_mapping.json": {
           "sha256": "0ff858b7dd858fd9710420886982cda158053c7a9dc10452e8ecf20c933db71b",
           "bytes": 2165
+        },
+        "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_airfoil_block_1.hef": {
+          "sha256": "7c757e1a16be78f7b3d05b947544ec18dd2ca368ce2785f35639303d353e2dd2",
+          "bytes": 33198080
+        },
+        "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_airfoil_block_2.hef": {
+          "sha256": "f7d2d8842ab91f34f281e313bd5d142673b0ecbdf9863ea537bb308fad883f8e",
+          "bytes": 39051264
+        },
+        "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_airfoil_mapping.json": {
+          "sha256": "1b1eed586260879fb2666cd064f10a125ca07cf17cc839b4ed661d17abd4c020",
+          "bytes": 2906
         }
       }
     },

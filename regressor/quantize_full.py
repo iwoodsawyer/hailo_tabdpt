@@ -12,6 +12,8 @@ parser.add_argument("har", type=Path)
 parser.add_argument("calibration", type=Path)
 parser.add_argument("output", type=Path)
 parser.add_argument("--batch-size", type=int, default=1)
+parser.add_argument("--optimization-level", type=int, choices=(0, 1, 2), default=0,
+                    help="Quantization optimization level (default 0)")
 parser.add_argument("--memory-limit-gib", type=int, default=7)
 parser.add_argument("--classification-classes", type=int,
                     help="Validate integer context labels for a classifier with this class count")
@@ -67,13 +69,14 @@ if label_classes is not None:
         raise ValueError("Classifier calibration labels must be integral and within class range")
 script = f"""
 model_optimization_config(calibration, batch_size={args.batch_size}, calibset_size=1024)
-model_optimization_flavor(optimization_level=0, compression_level=0)
+model_optimization_flavor(optimization_level={args.optimization_level}, compression_level=0, batch_size={args.batch_size})
 pre_quantization_optimization(ew_add_fusing, policy=disabled)
 """
 if args.extra_model_script is not None:
     script += args.extra_model_script.read_text()
 runner.load_model_script(script)
-print("OPTIMIZING", args.har, "1024 real benchmark tasks", flush=True)
+print("OPTIMIZING", args.har, "1024 real benchmark tasks",
+      "optimization level", args.optimization_level, "batch size", args.batch_size, flush=True)
 runner.optimize(calibration)
 if runner.state != States.QUANTIZED_MODEL:
     raise RuntimeError(f"Optimization did not produce a quantized model: {runner.state}")

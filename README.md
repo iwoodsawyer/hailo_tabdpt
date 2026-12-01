@@ -16,7 +16,7 @@ a small fixed task; they are not the full original estimator.
 | --- | --- | --- |
 | **Digit Detective** | Classifies handwritten **0 vs 1** using five pixel features. View the exact reference/query images supplied to the model. | CPU / GPU / Hailo-10H / auto |
 | **Building Energy Explorer** | Predicts heating load from five building-design parameters. Shows reference designs and dataset-target-versus-predicted values. | CPU / GPU / Hailo-10H / auto |
-| **Airfoil Explorer** | Predicts sound pressure from five inputs using 64 references and four queries. Hardware is experimental because its HEF is energy-calibrated. | CPU / GPU / Hailo-10H / auto |
+| **Airfoil Explorer** | Predicts sound pressure from five inputs using 64 references and four queries. The airfoil-calibrated hardware model is experimental. | CPU / GPU / Hailo-10H / auto |
 | **Letter Explorer** | Experimental A–P classification with 16 features and eight references per class. | CPU / GPU / Hailo-10H / auto |
 
 The building dataset contains published **Ecotect simulations**, not measured
@@ -55,9 +55,9 @@ Filenames include class count where applicable and shape, for example
 both blocks and their matching mapping; the original 16/3/5 regressor uses
 the mappings built into its example.
 
-**Release readiness:** the archive contains one full binary HEF and six split
-HEF pairs, including the 16-class classifiers. These models are experimental;
-the 64/4/8 regressor's histogram probabilities are unreliable.
+**Release readiness:** the HEF archive contains one full binary HEF and seven
+split pairs, including the airfoil-calibrated pair.
+These models are experimental; 64/4/8 regressor histogram probabilities are unreliable.
 The archives are staged locally for the initial release; creating/publishing a
 GitHub release is a separate step.
 
@@ -147,7 +147,7 @@ Held-out results from 128 bundled tasks:
 | --- | --- | --- |
 | Digits 0/1 (16 / 3 / 5) | **97.14% accuracy** (373/384) | **97.14% accuracy** (373/384) |
 | Building heating load (16 / 3 / 5) | **R² 0.848**, MAE 2.481, RMSE 3.544 | **R² 0.762**, MAE 3.289, RMSE 4.431 |
-| Airfoil sound pressure (64 / 4 / 8) | R² 0.763, MAE 2.486 dB, RMSE 3.323 dB | R² 0.450, MAE 4.022 dB, RMSE 5.065 dB |
+| Airfoil sound pressure (64 / 4 / 8) | R² 0.763, MAE 2.486 dB, RMSE 3.323 dB | R² 0.564, MAE 3.518 dB, RMSE 4.508 dB |
 | Letters A–P (128 / 4 / 16) | 74.41% accuracy (381/512) | 67.58% accuracy (346/512) |
 
 Each benchmark uses 128 tasks and 384 or 512 query occurrences, with repeated rows;
@@ -162,12 +162,14 @@ Other datasets require appropriate input mapping and generally representative
 calibration. **No production-accuracy or full Hailo-10 utilization claim is made.**
 Energy's hardware adapter uses training-only feature bounds and a reversible
 training-only target map; estimated input clipping was zero in its verified run.
-Airfoil uses five standardized features plus three zero columns and maps
-training-pool target bounds into the middle 80% of the energy-calibrated HEF's
-target input range, reversing the map on output. This is experimental and not
-airfoil calibration. Actual estimated clipping counts are reported in
+Airfoil uses five training-pool-standardized features plus three zero columns;
+host preprocessing performs the model's per-task feature normalization. Targets
+are supplied directly in dB. The airfoil-specific HEFs were calibrated on 1,024
+training tasks and do not establish support for nonzero padded features.
+Estimated clipping counts are reported in
 `summary.block1_input_saturation` and `summary.block2_input_saturation`;
-in the run above, 635 context features and 49 query features clipped.
+none were observed in the run above. Histogram probability sums differed from
+one by up to 0.185, so those probabilities are not reliable.
 The letter HEFs require host feature preprocessing and exchange FLOAT32
 boundary tensors. The verified hardware run clipped one context feature;
 the clipping counts are reported in the summary.
@@ -215,9 +217,10 @@ Other included fixed-shape models are:
 
 These are 128-task benchmarks with 512 repeated query occurrences, not
 deployment validation. The 128/4/16 split HEFs require host feature
-preprocessing; the full ONNX model accepts raw features. The 64/4/8 regressor
-was calibrated using standardized building-energy inputs and its histogram
-probability outputs are unreliable. Each shape has distinct calibration and
+preprocessing; the full ONNX model accepts raw features. The original 64/4/8
+regressor pair was calibrated using standardized building-energy inputs; the
+separately named airfoil pair requires host preprocessing. Both have unreliable
+histogram probabilities. Each shape and domain has distinct calibration and
 stream mappings. See [CONVERSION.md](CONVERSION.md) for reproduction.
 
 To try a larger letter model using a newly generated benchmark fixture:

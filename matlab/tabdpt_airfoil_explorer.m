@@ -12,9 +12,9 @@ function [summary, data] = tabdpt_airfoil_explorer(options)
 %
 %   SUMMARY includes MAE and RMSE in dB over query occurrences; DATA includes
 %   predictions, targets, original display features, and a saved CPU baseline.
-%   Query rows recur across tasks. The Hailo HEF is energy-calibrated, so its
-%   airfoil results are experimental; saturation counts are included in
-%   SUMMARY. Auto prefers Hailo, then CUDA GPU ONNX, then CPU ONNX.
+%   Query rows recur across tasks. The Hailo HEFs are calibrated specifically
+%   for airfoil inputs and remain experimental; saturation counts are included
+%   in SUMMARY. Auto prefers Hailo, then CUDA GPU ONNX, then CPU ONNX.
 %   See the repository README for native runtime setup.
 %
 %   Example:

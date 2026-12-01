@@ -56,6 +56,15 @@ split HAR, evaluating quantized HARs, and exporting its mapping. The MATLAB
 implementation of the equivalent transformation is
 `matlab/tabdpt_preprocess_features.m`. This option does not by itself establish
 successful quantization, compilation, or hardware accuracy.
+The airfoil-specific 64/4/8 pair uses this option, 1,024 training-only tasks,
+quantization optimization level 0 and compiler optimization level 1. Its
+block-1 range override is `regressor/model-scripts/airfoil64-host-block1.alls`,
+derived from the DFC recommendation for that calibration (including zero as
+required by the model-script validator). Block 2 calibration must use the
+quantized block-1 outputs. On 128 held-out tasks the actual Hailo-10H MAE/RMSE
+were 3.518/4.508 dB, versus ONNX 2.486/3.323 dB; no input clipping was
+observed. Repeated query rows and imperfect probability sums limit the result;
+it is not deployment validation.
 When evaluating an energy-calibrated split regressor with
 `regressor/evaluate_split_quantized.py`, supply `--target-unit dataset_units`
 so the report does not label heating-load errors in dB.

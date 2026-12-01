@@ -52,10 +52,6 @@ end
 started = tic;
 classification = kind == "digits" || kind == "letters";
 if deviceID ~= ""
-    if kind == "airfoil"
-        warning("tabdpt:ExperimentalCalibration", ...
-            "The 64/4/8 HEF is energy-calibrated; airfoil inference is experimental.");
-    end
     [result,saturation] = tabdpt_hailo(kind,data,count,deviceID);
     backend = "hailo";
 else

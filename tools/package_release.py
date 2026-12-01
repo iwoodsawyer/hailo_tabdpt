@@ -42,6 +42,11 @@ GROUPS = {
             for task, shape, name in SPLIT_MODELS
             if (task, shape) != ("regressor", "16_3_5")
         ],
+        *[
+            f"models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_airfoil_block_{block}.hef"
+            for block in (1, 2)
+        ],
+        "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_airfoil_mapping.json",
     ],
     **{
         f"tabdpt-onnx-{selected_shape}.zip": [

@@ -10,8 +10,8 @@ function [output, saturation] = tabdpt_hailo(kind, data, count, deviceID)
 %   with one column per input stream: row 1 is the estimated clipped-value
 %   count and row 2 is the total count. Split HEFs exchange FLOAT32 host
 %   buffers, allowing HailoRT to apply each block's own quantization.
-%   The airfoil HEF is energy-calibrated; its target mapping and results are
-%   experimental, and its matching mapping and HEF hashes are checked.
+%   The airfoil HEF is calibrated for its five-feature, zero-padded domain;
+%   matching mappings and HEF hashes are checked.
 root = fileparts(fileparts(mfilename("fullpath")));
 inputs = {'attention_probe/input_layer1','attention_probe/input_layer2','attention_probe/input_layer3'};
 values = {flatten(data.context_x,count),flatten(data.context_y,count),flatten(data.target_x,count)};
@@ -68,10 +68,11 @@ elseif kind == "letters"
     end
 elseif kind == "airfoil"
     directory = fullfile(root,"models","regressor","64_4_8","hailo10h");
-    prefix = "tabdpt_v1_3_regressor_r64_q4_f8";
+    prefix = "tabdpt_v1_3_regressor_r64_q4_f8_airfoil";
     mapping = jsondecode(fileread(fullfile(directory,prefix + "_mapping.json")));
-    assert(strcmp(mapping.model_kind,"regressor") && ~mapping.host_preprocessing, ...
+    assert(strcmp(mapping.model_kind,"regressor") && mapping.host_preprocessing, ...
         "tabdpt:Mapping","Unexpected regressor mapping.");
+    assert(numel(mapping.blocks) == 2,"tabdpt:Mapping","Expected two HEF blocks.");
     first = mapping.blocks(1); second = mapping.blocks(2);
     checkShapes(first.inputs,["context_x","context_y","target_x"], ...
         {[1 64 8],[1 64 1],[1 4 8]});
@@ -86,10 +87,15 @@ elseif kind == "airfoil"
     firstOutputs = mappingNames(first.outputs,["rows","normalized_y","mean_y","std_y"]);
     secondInputs = mappingNames(second.inputs,["rows","normalized_y","mean_y","std_y"]);
     secondOutputs = mappingNames(second.outputs,["predictions","probabilities","borders"]);
-    % Reserve margins within the energy-calibrated target input range.
-    inputBounds = [4.31 38.79];
-    targetScale = diff(inputBounds) / (data.training_target_max-data.training_target_min);
-    values{2} = single((double(values{2})-data.training_target_min) * targetScale + inputBounds(1));
+    for task = 1:count
+        context = reshape(data.context_x(task,1,:,:),64,8);
+        target = reshape(data.target_x(task,1,:,:),4,8);
+        assert(all(context(:,6:8) == 0,"all") && all(target(:,6:8) == 0,"all"), ...
+            "tabdpt:AirfoilFeatures","Airfoil HEFs require three zero-padded feature columns.");
+        [context,target] = tabdpt_preprocess_features(context,target);
+        values{1}(:,task) = reshape(context.',[],1);
+        values{3}(:,task) = reshape(target.',[],1);
+    end
 else
     error("tabdpt:Example","Unsupported Hailo example %s",kind);
 end
@@ -112,8 +118,6 @@ else
     output = reshape(result{1},queries,count).';
     if kind == "energy"
         output = single((double(output)-125) * (data.target_std/6) + data.target_mean);
-    else
-        output = single((double(output)-inputBounds(1)) / targetScale + data.training_target_min);
     end
 end
 saturation = struct("block1",stats1,"block2",stats2);

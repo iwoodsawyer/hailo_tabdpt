@@ -3,7 +3,8 @@
 Run a pretrained tabular foundation model on a **Hailo-10H accelerator** or
 with **CPU ONNX Runtime**. This repository contains compiler-friendly TabDPT
 exports, calibration and evaluation scripts, and interactive MATLAB examples.
-Model binaries are distributed separately as GitHub release assets.
+Hailo HEFs and their stream mappings are distributed as individual GitHub
+release assets. ONNX models can be generated locally.
 
 TabDPT predicts from a small table of labeled **reference rows** and an
 unlabeled table of **query rows**. No task-specific weight training is required.
@@ -23,47 +24,60 @@ The building dataset contains published **Ecotect simulations**, not measured
 utility bills. Its target is labeled in **dataset heating-load units**, not an
 unsupported physical unit.
 
-### 1. Install the model release assets
+### 1. Obtain models
 
-Download the following assets from the repository's **Releases** page:
+For Hailo inference, download the individual `.hef` files and matching
+`_mapping.json` files from the repository's **Releases** page. Choose the
+assets for the example:
 
-- `tabdpt-onnx-16_3_5.zip` — digits and energy ONNX models.
-- `tabdpt-onnx-64_4_8.zip` — airfoil ONNX model.
-- `tabdpt-onnx-128_4_16.zip` — letter ONNX model.
-- `tabdpt-hailo10h-hefs.zip` — Hailo-10H HEFs and split-model stream mappings.
+| Example | Asset name prefix | Files needed |
+| --- | --- | --- |
+| Digit Detective | `tabdpt_v1_3_classifier_c2_r16_q3_f5` | `.hef` |
+| Building Energy Explorer | `tabdpt_v1_3_regressor_r16_q3_f5` | `_block_1.hef`, `_block_2.hef` |
+| Airfoil Explorer | `tabdpt_v1_3_regressor_r64_q4_f8_airfoil` | both blocks and `_mapping.json` |
+| Letter Explorer | `tabdpt_v1_3_classifier_c16_r128_q4_f16` | both blocks and `_mapping.json` |
 
-Without Python, extract each archive to a separate empty directory and merge
-its `models` folder into this repository's `models` folder. Do not overwrite
-different existing models; preserve each ONNX `.data` file beside its model.
-Alternatively, the Python installer checks the manifest and conflicting files:
+Other released models and their destination paths are listed in the
+[SHA-256 manifest](models-manifest.json). The original 16/3/5 regressor uses
+the mappings built into its example. Install downloaded files with:
 
 ```powershell
-python tools\install_release.py .\downloads\tabdpt-onnx-16_3_5.zip
-python tools\install_release.py .\downloads\tabdpt-onnx-64_4_8.zip .\downloads\tabdpt-onnx-128_4_16.zip
-# Hardware users also install:
-python tools\install_release.py .\downloads\tabdpt-hailo10h-hefs.zip
+python tools\install_release.py .\downloads\tabdpt_v1_3_classifier_c2_r16_q3_f5.hef
+$N = "tabdpt_v1_3_regressor_r64_q4_f8_airfoil"
+python tools\install_release.py ".\downloads\${N}_block_1.hef" ".\downloads\${N}_block_2.hef" ".\downloads\${N}_mapping.json"
 ```
 
-Each archive includes the software license and attribution notices.
-The installer checks the committed [SHA-256 manifest](models-manifest.json),
-whitelists archive members, rejects path traversal, and refuses to overwrite a
-different existing model. Archives extract into the paths expected by the demos.
-Always use the manifest and archives from the **same release/tag**.
-Models are organized under `models/<task>/<references>_<queries>_<features>/<format>/`.
-Filenames include class count where applicable and shape, for example
-`tabdpt_v1_3_classifier_c16_r128_q4_f16_block_1.hef`. Split models need
-both blocks and their matching mapping; the original 16/3/5 regressor uses
-the mappings built into its example.
+The installer verifies sizes and checksums, rejects unsafe paths, and refuses
+to overwrite different existing files. Without Python, verify each SHA-256
+checksum and copy each file to the `path` shown in the manifest. Use assets
+and the manifest from the **same release/tag**. License and attribution
+notices are in [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-**Release readiness:** the HEF archive contains one full binary HEF and seven
-split pairs, including the airfoil-calibrated pair.
-These models are experimental; 64/4/8 regressor histogram probabilities are unreliable.
-The archives are staged locally for the initial release; creating/publishing a
-GitHub release is a separate step.
+ONNX models are **not released**. For CPU or GPU inference, generate the
+required full ONNX models and their external `.data` files locally in a
+Python export environment. From the repository root:
+
+```powershell
+python -m pip install -r requirements-export.txt
+python tools\download_checkpoint.py
+python classifier\export_classifier.py models\classifier\16_3_5\onnx\tabdpt_v1_3_classifier_c2_r16_q3_f5.onnx --classes 2
+python regressor\export_regressor.py models\regressor\16_3_5\onnx\tabdpt_v1_3_regressor_r16_q3_f5.onnx --finite-inputs
+python regressor\export_regressor.py models\regressor\64_4_8\onnx\tabdpt_v1_3_regressor_r64_q4_f8.onnx --finite-inputs --references 64 --queries 4 --features 8
+python classifier\export_classifier.py models\classifier\128_4_16\onnx\tabdpt_v1_3_classifier_c16_r128_q4_f16.onnx --classes 16 --references 128 --queries 4 --features 16
+```
+
+Run only the exports needed; each exporter requires a new output path and
+verifies parity. Keep each `.onnx.data` file beside its `.onnx` file. See
+[CONVERSION.md](CONVERSION.md) for other shapes and compilation.
+
+The HEF release comprises one full binary HEF and seven split pairs, including
+the airfoil-calibrated pair. These models are experimental; 64/4/8 regressor
+histogram probabilities are unreliable. Publishing is a separate step.
 
 ### 2. Set up and run MATLAB
 
-The examples do not require Python or the MATLAB ONNX toolbox. The verified
+Once models are installed or generated, the examples do not require Python or
+the MATLAB ONNX toolbox. The verified
 configuration is Windows x64, MATLAB R2025b, and .NET 8 or later. CPU inference
 uses ONNX Runtime .NET. Run the following once with internet access to install
 the pinned NuGet DLLs locally under `matlab\onnxruntime`:
@@ -281,7 +295,7 @@ real features on both CPU and hardware; the three remaining features are zero.
 - [NOTICE](NOTICE): upstream and dataset attribution.
 
 Large models, HARs, checkpoints, build directories, logs, virtual environments,
-and release archives are excluded from Git. Small benchmark arrays and original
+and staged release assets are excluded from Git. Small benchmark arrays and original
 public-data subsets are included so the examples do not need a dataset download.
 
 ## Rebuild and test

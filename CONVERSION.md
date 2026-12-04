@@ -165,10 +165,12 @@ constant/near-constant inputs and contract extremes. Preparation folds graph
 constants and validates CPU parity. ONNX external weights must remain beside
 their matching `.onnx` file. New-output guards intentionally reject overwrites.
 
-The released ONNX paths live under `models/<task>/<references>_<queries>_<features>/onnx/`.
-The compilation commands below start with those installed, verified assets.
-To compile new exports instead, substitute their prepared paths consistently
-and regenerate/check the associated calibration and baselines.
+ONNX models are not released. The expected runtime paths live under
+`models/<task>/<references>_<queries>_<features>/onnx/`; see the README for
+commands to generate the full models used by the examples. The compilation
+commands below assume the corresponding models have been generated and
+prepared locally. Substitute prepared paths consistently and regenerate or
+check the associated calibration and baselines.
 
 ## 3. Calibration data and host normalization
 
@@ -235,7 +237,7 @@ released filename.
 For 16 classes, substitute the 16-class ONNX/fixture paths, `--classes 16`,
 `--classification-classes 16`, and `letter16-discovery.alls`.
 That `.alls` file contains normal production force-range commands, not hooks.
-The full 16-class pipeline is not included in the HEF release archive. A
+The full 16-class pipeline is not included in the HEF release. A
 separately compiled 16/3/5 split classifier ran on Hailo-10H: on 128 held-out
 letter tasks its accuracy was 17.97%, compared with 20.83% for ONNX. The 384
 query occurrences include repeated rows.
@@ -310,17 +312,17 @@ the new pair with matching mappings/normalization. MATLAB hardware tests also
 exercise the installed verified models; a successful SDK simulation alone does
 not establish device readiness.
 
-To stage a release without overwriting existing archives or the manifest:
+To stage individual HEFs and mappings without overwriting existing files:
 
 ```powershell
 python tools\package_release.py --output-dir release-assets\next --manifest release-assets\next\models-manifest.json
 ```
 
-This writes ignored release archives and a candidate manifest. It **does not
-upload or publish**. The manifest and archive outputs must be new.
+This writes ignored individual release assets and a candidate manifest. It
+**does not upload or publish**. The manifest and asset outputs must be new.
 After validation, intentionally update the repository manifest for the new tag.
-Both archives include `LICENSE` and `NOTICE`. The package allowlist excludes
-HARs, checkpoints, logs, SDK software, and unverified HEFs.
+The package allowlist excludes ONNX models, HARs, checkpoints, logs, SDK
+software, and unverified HEFs. Keep `LICENSE` and `NOTICE` in the repository.
 
 Before publication, review attribution, run tests, review Git's tracked files,
-and attach the four ZIPs to the matching GitHub release.
+and attach the individual HEFs and mapping files to the matching GitHub release.

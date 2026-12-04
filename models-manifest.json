@@ -1,298 +1,111 @@
 {
-  "schema": 1,
+  "schema": 2,
   "compiler": "Hailo DFC 5.4.0",
-  "archives": {
-    "tabdpt-hailo10h-hefs.zip": {
-      "sha256": "dac3a64007a6a8abc78a2a843e288bdf6e8af65abf67445274bd5ac13735d5e4",
-      "bytes": 383020323,
-      "files": {
-        "LICENSE": {
-          "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
-          "bytes": 11558
-        },
-        "NOTICE": {
-          "sha256": "0aeb19f8786214a2c6d7f04990751a339229cff148bfd05994014a91978d04f7",
-          "bytes": 1525
-        },
-        "models/classifier/16_3_5/hailo10h/tabdpt_v1_3_classifier_c2_r16_q3_f5.hef": {
-          "sha256": "3c0f4357fe94da187592d2f13f87965dececbbd4de2d3ad1e44306ffe223c2a1",
-          "bytes": 67743744
-        },
-        "models/classifier/16_3_5/hailo10h/tabdpt_v1_3_classifier_c16_r16_q3_f5_block_1.hef": {
-          "sha256": "2f81c2082ee517383d81b7302e7192f57268ea3c90f54d1063c913c5c285920b",
-          "bytes": 30924800
-        },
-        "models/classifier/16_3_5/hailo10h/tabdpt_v1_3_classifier_c16_r16_q3_f5_block_2.hef": {
-          "sha256": "de7873a094d036a3ad31087ad3cea01a953636effe836297e21d3e85d738aa9c",
-          "bytes": 37908480
-        },
-        "models/regressor/16_3_5/hailo10h/tabdpt_v1_3_regressor_r16_q3_f5_block_1.hef": {
-          "sha256": "a4b3e08bf46ef2ae56a553555b49de0fe128359a20a0a300449b11ae199159db",
-          "bytes": 33857536
-        },
-        "models/regressor/16_3_5/hailo10h/tabdpt_v1_3_regressor_r16_q3_f5_block_2.hef": {
-          "sha256": "c228ab57b9ad22ead9cee5469e6be7b4253ed3f4cbf5dc7f5661e16fbc7c9d09",
-          "bytes": 42921984
-        },
-        "models/classifier/64_4_8/hailo10h/tabdpt_v1_3_classifier_c2_r64_q4_f8_block_1.hef": {
-          "sha256": "b85940090a098ac5ffcaef1e6278f7c9c5c26db07d60dda2774797b3478d9246",
-          "bytes": 31731712
-        },
-        "models/classifier/64_4_8/hailo10h/tabdpt_v1_3_classifier_c2_r64_q4_f8_block_2.hef": {
-          "sha256": "4b8c42c5cbdf9aae0c83c8b9bacb6c82a70f44201d02d83b0bb6b36988a27109",
-          "bytes": 38711296
-        },
-        "models/classifier/64_4_8/hailo10h/tabdpt_v1_3_classifier_c16_r64_q4_f8_block_1.hef": {
-          "sha256": "5f98ec910d5c4613aec12548eb72666bac4ec4902d966293a2cb6cd670d1b0fa",
-          "bytes": 30306304
-        },
-        "models/classifier/64_4_8/hailo10h/tabdpt_v1_3_classifier_c16_r64_q4_f8_block_2.hef": {
-          "sha256": "224b6203df718f1550aba19df43d49d1121aa67ca9733d269e57e3058cd6cd34",
-          "bytes": 37564416
-        },
-        "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_block_1.hef": {
-          "sha256": "d1fef9dcd83d279a85c47c807cc001dff3cbe0fd84e9f372bed677f4f75879db",
-          "bytes": 34070528
-        },
-        "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_block_2.hef": {
-          "sha256": "e61d0f067b8f1e2ddaa05d11b43303dce5dcf1e89cfccfa8e2f71374011bf268",
-          "bytes": 39120896
-        },
-        "models/classifier/128_4_16/hailo10h/tabdpt_v1_3_classifier_c16_r128_q4_f16_block_1.hef": {
-          "sha256": "47e0e8ed70b76bebdf53bc03efc31256318ba3f44a30fb80c7e8218e7c339034",
-          "bytes": 29786112
-        },
-        "models/classifier/128_4_16/hailo10h/tabdpt_v1_3_classifier_c16_r128_q4_f16_block_2.hef": {
-          "sha256": "77f5415f2f70733f5cf618a6f2316b274358176c2c4fbfd28481e175cd9dc540",
-          "bytes": 37548032
-        },
-        "models/classifier/16_3_5/hailo10h/tabdpt_v1_3_classifier_c16_r16_q3_f5_mapping.json": {
-          "sha256": "ada491023e210ab01cf9443be26d909c0b03a2d8bb6aa5ed3c1471d299bd7d53",
-          "bytes": 2126
-        },
-        "models/classifier/64_4_8/hailo10h/tabdpt_v1_3_classifier_c2_r64_q4_f8_mapping.json": {
-          "sha256": "81e6f5602153f74fdd1c509636a470c9682d242ea84daba6cb1f2f4c94ba1c8d",
-          "bytes": 2124
-        },
-        "models/classifier/64_4_8/hailo10h/tabdpt_v1_3_classifier_c16_r64_q4_f8_mapping.json": {
-          "sha256": "4870f6e3c99dc91f50a748163697398879f840d127e5054d0fc126b509a1e8c6",
-          "bytes": 2128
-        },
-        "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_mapping.json": {
-          "sha256": "284ec5105dd2919fdb92b6084988618dd308cbf170ba8b88d11715a4abec0050",
-          "bytes": 3043
-        },
-        "models/classifier/128_4_16/hailo10h/tabdpt_v1_3_classifier_c16_r128_q4_f16_mapping.json": {
-          "sha256": "0ff858b7dd858fd9710420886982cda158053c7a9dc10452e8ecf20c933db71b",
-          "bytes": 2165
-        },
-        "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_airfoil_block_1.hef": {
-          "sha256": "7c757e1a16be78f7b3d05b947544ec18dd2ca368ce2785f35639303d353e2dd2",
-          "bytes": 33198080
-        },
-        "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_airfoil_block_2.hef": {
-          "sha256": "f7d2d8842ab91f34f281e313bd5d142673b0ecbdf9863ea537bb308fad883f8e",
-          "bytes": 39051264
-        },
-        "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_airfoil_mapping.json": {
-          "sha256": "1b1eed586260879fb2666cd064f10a125ca07cf17cc839b4ed661d17abd4c020",
-          "bytes": 2906
-        }
-      }
+  "assets": {
+    "tabdpt_v1_3_classifier_c2_r16_q3_f5.hef": {
+      "path": "models/classifier/16_3_5/hailo10h/tabdpt_v1_3_classifier_c2_r16_q3_f5.hef",
+      "sha256": "3c0f4357fe94da187592d2f13f87965dececbbd4de2d3ad1e44306ffe223c2a1",
+      "bytes": 67743744
     },
-    "tabdpt-onnx-16_3_5.zip": {
-      "sha256": "5270288c7d42153326378523f5939c8d217468bd4b1e7cf8b291f9a98aa1092f",
-      "bytes": 1169721440,
-      "files": {
-        "LICENSE": {
-          "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
-          "bytes": 11558
-        },
-        "NOTICE": {
-          "sha256": "0aeb19f8786214a2c6d7f04990751a339229cff148bfd05994014a91978d04f7",
-          "bytes": 1525
-        },
-        "models/classifier/16_3_5/onnx/tabdpt_v1_3_classifier_c2_r16_q3_f5.onnx": {
-          "sha256": "185809046ab0a00620f4aba58df66b936885655b212c3b30be8eadb03cb77f59",
-          "bytes": 2121408
-        },
-        "models/classifier/16_3_5/onnx/tabdpt_v1_3_classifier_c2_r16_q3_f5.onnx.data": {
-          "sha256": "807d4b1f45d640399902ca4cf21ddb89493b2a1bd8e4da5367c71230cb318b02",
-          "bytes": 250046528
-        },
-        "models/classifier/16_3_5/onnx/tabdpt_v1_3_classifier_c16_r16_q3_f5.onnx": {
-          "sha256": "84322d9b5d860d5ae52b70bdface1b67c9591bdb997c2ba8b20d1406c5ce0566",
-          "bytes": 2185000
-        },
-        "models/classifier/16_3_5/onnx/tabdpt_v1_3_classifier_c16_r16_q3_f5.onnx.data": {
-          "sha256": "8e0aa6b35a553d8c723608aaef429392569c69bc56f86723c0337505582d540a",
-          "bytes": 250275904
-        },
-        "models/regressor/16_3_5/onnx/tabdpt_v1_3_regressor_r16_q3_f5.onnx": {
-          "sha256": "493f7b303bad32c4205c7015e4d27620e30ac50bd6284f9ffd27d18cc7958f8d",
-          "bytes": 2724738
-        },
-        "models/regressor/16_3_5/onnx/tabdpt_v1_3_regressor_r16_q3_f5.onnx.data": {
-          "sha256": "06285075b28000b868d31f9bb272db6ced718c584e81cc30f0ab9355822accb0",
-          "bytes": 252127300
-        },
-        "models/classifier/16_3_5/onnx/tabdpt_v1_3_classifier_c16_r16_q3_f5_block_1.onnx": {
-          "sha256": "736a8d6e2008d7f8e1e7b90be9065d0561d4ed7f04068473fd5a13a9202cb141",
-          "bytes": 1217207
-        },
-        "models/classifier/16_3_5/onnx/tabdpt_v1_3_classifier_c16_r16_q3_f5_block_1.onnx.data": {
-          "sha256": "7f2a73a7ccf49c1b65d526d638e57fceffb4019bb69710ba3738fe5c70a19570",
-          "bytes": 122568704
-        },
-        "models/classifier/16_3_5/onnx/tabdpt_v1_3_classifier_c16_r16_q3_f5_block_2.onnx": {
-          "sha256": "a7b5086ca3594255d9d89f21549be9396aae8f41196fc8ec96affdb201467754",
-          "bytes": 1134121
-        },
-        "models/classifier/16_3_5/onnx/tabdpt_v1_3_classifier_c16_r16_q3_f5_block_2.onnx.data": {
-          "sha256": "aaca3c951ff006f31cf46ea874c7e5104cc8ac33dc1fe2b6ad122fc6ca523d65",
-          "bytes": 127707200
-        },
-        "models/regressor/16_3_5/onnx/tabdpt_v1_3_regressor_r16_q3_f5_block_1.onnx": {
-          "sha256": "cc1e6e523ca51559ca1bd3bcbb98bd04c82ba744881e510470b3e4393f9fd472",
-          "bytes": 1429759
-        },
-        "models/regressor/16_3_5/onnx/tabdpt_v1_3_regressor_r16_q3_f5_block_1.onnx.data": {
-          "sha256": "6eff3b7c9a836c72d00be03122f4c8cd068fb03809e365d0fd8ddc928145930d",
-          "bytes": 123486208
-        },
-        "models/regressor/16_3_5/onnx/tabdpt_v1_3_regressor_r16_q3_f5_block_2.onnx": {
-          "sha256": "82f88a0b40a21e47433069465e435ab044456dd56fd288d4247a01d806b4c647",
-          "bytes": 1427896
-        },
-        "models/regressor/16_3_5/onnx/tabdpt_v1_3_regressor_r16_q3_f5_block_2.onnx.data": {
-          "sha256": "3edbd8a2b6b5c83267d7a736fe1feb50974c35a5166584b64353909983c86c77",
-          "bytes": 128641092
-        }
-      }
+    "tabdpt_v1_3_classifier_c16_r16_q3_f5_block_1.hef": {
+      "path": "models/classifier/16_3_5/hailo10h/tabdpt_v1_3_classifier_c16_r16_q3_f5_block_1.hef",
+      "sha256": "2f81c2082ee517383d81b7302e7192f57268ea3c90f54d1063c913c5c285920b",
+      "bytes": 30924800
     },
-    "tabdpt-onnx-64_4_8.zip": {
-      "sha256": "ba1f78a5087f564cfc41c9cb5316ba54842dbc959ad3c5f19d6777bd08cfca0d",
-      "bytes": 1403347582,
-      "files": {
-        "LICENSE": {
-          "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
-          "bytes": 11558
-        },
-        "NOTICE": {
-          "sha256": "0aeb19f8786214a2c6d7f04990751a339229cff148bfd05994014a91978d04f7",
-          "bytes": 1525
-        },
-        "models/classifier/64_4_8/onnx/tabdpt_v1_3_classifier_c2_r64_q4_f8.onnx": {
-          "sha256": "92327e3aa4fa6ae745fde1bb76b0a380cd04840c8360983bc24b5f85b4f94120",
-          "bytes": 2281220
-        },
-        "models/classifier/64_4_8/onnx/tabdpt_v1_3_classifier_c2_r64_q4_f8.onnx.data": {
-          "sha256": "f6ba7050444a757130908c01b06c719a2b52bcdcf4f868f9d4543cf9155472b2",
-          "bytes": 250296384
-        },
-        "models/classifier/64_4_8/onnx/tabdpt_v1_3_classifier_c16_r64_q4_f8.onnx": {
-          "sha256": "d0b3ff23e291cd9e8c69d5060c2ab055a356e6ad20373642d85e539f118b9cd9",
-          "bytes": 2346110
-        },
-        "models/classifier/64_4_8/onnx/tabdpt_v1_3_classifier_c16_r64_q4_f8.onnx.data": {
-          "sha256": "aa3fbba238aa0cffb0f117086b04801ee6fce7ca51f59c58443c32f682d51dbb",
-          "bytes": 250525760
-        },
-        "models/regressor/64_4_8/onnx/tabdpt_v1_3_regressor_r64_q4_f8.onnx": {
-          "sha256": "4c91b00c3d939633ca8169e9f29dd74141a14c0c0fddda5e4f0a59853f187011",
-          "bytes": 2625944
-        },
-        "models/regressor/64_4_8/onnx/tabdpt_v1_3_regressor_r64_q4_f8.onnx.data": {
-          "sha256": "03f85c43eb2ff614031360dd093d397ea2bf91bf97e541c6f7ec49d54755516f",
-          "bytes": 252426820
-        },
-        "models/classifier/64_4_8/onnx/tabdpt_v1_3_classifier_c2_r64_q4_f8_block_1.onnx": {
-          "sha256": "eaeaa46df4984f5fefce1e130817898aa0390bef8a08294a1a2e2e2887a72360",
-          "bytes": 1162676
-        },
-        "models/classifier/64_4_8/onnx/tabdpt_v1_3_classifier_c2_r64_q4_f8_block_1.onnx.data": {
-          "sha256": "4687f9737022c9caa19f08d38aea64ccfd1f8c3a7fe358d1b9ea5d101901a842",
-          "bytes": 122460160
-        },
-        "models/classifier/64_4_8/onnx/tabdpt_v1_3_classifier_c2_r64_q4_f8_block_2.onnx": {
-          "sha256": "ed09b8605b61bd1c18921437e7043725991356e03a9775e0afa4938b5e448811",
-          "bytes": 1134677
-        },
-        "models/classifier/64_4_8/onnx/tabdpt_v1_3_classifier_c2_r64_q4_f8_block_2.onnx.data": {
-          "sha256": "01ede69325ab582fab2b88641e61763d7226c43696477d9e8851d82961f668ee",
-          "bytes": 127592512
-        },
-        "models/classifier/64_4_8/onnx/tabdpt_v1_3_classifier_c16_r64_q4_f8_block_1.onnx": {
-          "sha256": "a90d98859033a0661bf244ddc8b39bb7614da539c0824f9a80d52471b6e25063",
-          "bytes": 1224286
-        },
-        "models/classifier/64_4_8/onnx/tabdpt_v1_3_classifier_c16_r64_q4_f8_block_1.onnx.data": {
-          "sha256": "8f70aa3d25b438b6ac1091550c1cf43ded189cc10e0ec4f685d0fb1f17774dc3",
-          "bytes": 122574848
-        },
-        "models/classifier/64_4_8/onnx/tabdpt_v1_3_classifier_c16_r64_q4_f8_block_2.onnx": {
-          "sha256": "396d634282f5b110fc3d7036f1b9e4008e6f19b8d5eba1b21da2095b990f752d",
-          "bytes": 1135074
-        },
-        "models/classifier/64_4_8/onnx/tabdpt_v1_3_classifier_c16_r64_q4_f8_block_2.onnx.data": {
-          "sha256": "aaca3c951ff006f31cf46ea874c7e5104cc8ac33dc1fe2b6ad122fc6ca523d65",
-          "bytes": 127707200
-        },
-        "models/regressor/64_4_8/onnx/tabdpt_v1_3_regressor_r64_q4_f8_block_1.onnx": {
-          "sha256": "8093969ab9593e10f386481562798363df05939bcdb7cdb338dec7335f1edfaf",
-          "bytes": 1403700
-        },
-        "models/regressor/64_4_8/onnx/tabdpt_v1_3_regressor_r64_q4_f8_block_1.onnx.data": {
-          "sha256": "82bfe8ccf8685bd4bd919ce3596fedfd3340096da0a7a85e51183e9fcd092c0e",
-          "bytes": 123492352
-        },
-        "models/regressor/64_4_8/onnx/tabdpt_v1_3_regressor_r64_q4_f8_block_2.onnx": {
-          "sha256": "e1451a52b17bb6af7ff45c0c63c80e986b7d998d32d13b2598e3c9b154623a6b",
-          "bytes": 1394491
-        },
-        "models/regressor/64_4_8/onnx/tabdpt_v1_3_regressor_r64_q4_f8_block_2.onnx.data": {
-          "sha256": "3edbd8a2b6b5c83267d7a736fe1feb50974c35a5166584b64353909983c86c77",
-          "bytes": 128641092
-        }
-      }
+    "tabdpt_v1_3_classifier_c16_r16_q3_f5_block_2.hef": {
+      "path": "models/classifier/16_3_5/hailo10h/tabdpt_v1_3_classifier_c16_r16_q3_f5_block_2.hef",
+      "sha256": "de7873a094d036a3ad31087ad3cea01a953636effe836297e21d3e85d738aa9c",
+      "bytes": 37908480
     },
-    "tabdpt-onnx-128_4_16.zip": {
-      "sha256": "3c9b3338f2845be092d8325f864100c42af6b02341f530ad8db54ce3efc315c1",
-      "bytes": 466746271,
-      "files": {
-        "LICENSE": {
-          "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
-          "bytes": 11558
-        },
-        "NOTICE": {
-          "sha256": "0aeb19f8786214a2c6d7f04990751a339229cff148bfd05994014a91978d04f7",
-          "bytes": 1525
-        },
-        "models/classifier/128_4_16/onnx/tabdpt_v1_3_classifier_c16_r128_q4_f16.onnx": {
-          "sha256": "2592254b005c4a869269717407c38456e734147cf51afe4ec86b4e0ea8171da9",
-          "bytes": 2365493
-        },
-        "models/classifier/128_4_16/onnx/tabdpt_v1_3_classifier_c16_r128_q4_f16.onnx.data": {
-          "sha256": "aa3fbba238aa0cffb0f117086b04801ee6fce7ca51f59c58443c32f682d51dbb",
-          "bytes": 250525760
-        },
-        "models/classifier/128_4_16/onnx/tabdpt_v1_3_classifier_c16_r128_q4_f16_block_1.onnx": {
-          "sha256": "8fad86a50ceb5adb94d7cdb3b46fdf2591bd6f2d1cad98f5cdefe6db9402e1f8",
-          "bytes": 1194399
-        },
-        "models/classifier/128_4_16/onnx/tabdpt_v1_3_classifier_c16_r128_q4_f16_block_1.onnx.data": {
-          "sha256": "4d31118bbe2b4c8f226b4229238fd166943b7343fc7749c4bee5183b45affc84",
-          "bytes": 122591232
-        },
-        "models/classifier/128_4_16/onnx/tabdpt_v1_3_classifier_c16_r128_q4_f16_block_2.onnx": {
-          "sha256": "e5b4fcbbd12b8b896a7310c4d5b295192075cc6b85b5e382aa5303172b57e9b9",
-          "bytes": 1135699
-        },
-        "models/classifier/128_4_16/onnx/tabdpt_v1_3_classifier_c16_r128_q4_f16_block_2.onnx.data": {
-          "sha256": "aaca3c951ff006f31cf46ea874c7e5104cc8ac33dc1fe2b6ad122fc6ca523d65",
-          "bytes": 127707200
-        }
-      }
+    "tabdpt_v1_3_regressor_r16_q3_f5_block_1.hef": {
+      "path": "models/regressor/16_3_5/hailo10h/tabdpt_v1_3_regressor_r16_q3_f5_block_1.hef",
+      "sha256": "a4b3e08bf46ef2ae56a553555b49de0fe128359a20a0a300449b11ae199159db",
+      "bytes": 33857536
+    },
+    "tabdpt_v1_3_regressor_r16_q3_f5_block_2.hef": {
+      "path": "models/regressor/16_3_5/hailo10h/tabdpt_v1_3_regressor_r16_q3_f5_block_2.hef",
+      "sha256": "c228ab57b9ad22ead9cee5469e6be7b4253ed3f4cbf5dc7f5661e16fbc7c9d09",
+      "bytes": 42921984
+    },
+    "tabdpt_v1_3_classifier_c2_r64_q4_f8_block_1.hef": {
+      "path": "models/classifier/64_4_8/hailo10h/tabdpt_v1_3_classifier_c2_r64_q4_f8_block_1.hef",
+      "sha256": "b85940090a098ac5ffcaef1e6278f7c9c5c26db07d60dda2774797b3478d9246",
+      "bytes": 31731712
+    },
+    "tabdpt_v1_3_classifier_c2_r64_q4_f8_block_2.hef": {
+      "path": "models/classifier/64_4_8/hailo10h/tabdpt_v1_3_classifier_c2_r64_q4_f8_block_2.hef",
+      "sha256": "4b8c42c5cbdf9aae0c83c8b9bacb6c82a70f44201d02d83b0bb6b36988a27109",
+      "bytes": 38711296
+    },
+    "tabdpt_v1_3_classifier_c16_r64_q4_f8_block_1.hef": {
+      "path": "models/classifier/64_4_8/hailo10h/tabdpt_v1_3_classifier_c16_r64_q4_f8_block_1.hef",
+      "sha256": "5f98ec910d5c4613aec12548eb72666bac4ec4902d966293a2cb6cd670d1b0fa",
+      "bytes": 30306304
+    },
+    "tabdpt_v1_3_classifier_c16_r64_q4_f8_block_2.hef": {
+      "path": "models/classifier/64_4_8/hailo10h/tabdpt_v1_3_classifier_c16_r64_q4_f8_block_2.hef",
+      "sha256": "224b6203df718f1550aba19df43d49d1121aa67ca9733d269e57e3058cd6cd34",
+      "bytes": 37564416
+    },
+    "tabdpt_v1_3_regressor_r64_q4_f8_block_1.hef": {
+      "path": "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_block_1.hef",
+      "sha256": "d1fef9dcd83d279a85c47c807cc001dff3cbe0fd84e9f372bed677f4f75879db",
+      "bytes": 34070528
+    },
+    "tabdpt_v1_3_regressor_r64_q4_f8_block_2.hef": {
+      "path": "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_block_2.hef",
+      "sha256": "e61d0f067b8f1e2ddaa05d11b43303dce5dcf1e89cfccfa8e2f71374011bf268",
+      "bytes": 39120896
+    },
+    "tabdpt_v1_3_classifier_c16_r128_q4_f16_block_1.hef": {
+      "path": "models/classifier/128_4_16/hailo10h/tabdpt_v1_3_classifier_c16_r128_q4_f16_block_1.hef",
+      "sha256": "47e0e8ed70b76bebdf53bc03efc31256318ba3f44a30fb80c7e8218e7c339034",
+      "bytes": 29786112
+    },
+    "tabdpt_v1_3_classifier_c16_r128_q4_f16_block_2.hef": {
+      "path": "models/classifier/128_4_16/hailo10h/tabdpt_v1_3_classifier_c16_r128_q4_f16_block_2.hef",
+      "sha256": "77f5415f2f70733f5cf618a6f2316b274358176c2c4fbfd28481e175cd9dc540",
+      "bytes": 37548032
+    },
+    "tabdpt_v1_3_regressor_r64_q4_f8_airfoil_block_1.hef": {
+      "path": "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_airfoil_block_1.hef",
+      "sha256": "7c757e1a16be78f7b3d05b947544ec18dd2ca368ce2785f35639303d353e2dd2",
+      "bytes": 33198080
+    },
+    "tabdpt_v1_3_regressor_r64_q4_f8_airfoil_block_2.hef": {
+      "path": "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_airfoil_block_2.hef",
+      "sha256": "f7d2d8842ab91f34f281e313bd5d142673b0ecbdf9863ea537bb308fad883f8e",
+      "bytes": 39051264
+    },
+    "tabdpt_v1_3_classifier_c16_r16_q3_f5_mapping.json": {
+      "path": "models/classifier/16_3_5/hailo10h/tabdpt_v1_3_classifier_c16_r16_q3_f5_mapping.json",
+      "sha256": "ada491023e210ab01cf9443be26d909c0b03a2d8bb6aa5ed3c1471d299bd7d53",
+      "bytes": 2126
+    },
+    "tabdpt_v1_3_classifier_c2_r64_q4_f8_mapping.json": {
+      "path": "models/classifier/64_4_8/hailo10h/tabdpt_v1_3_classifier_c2_r64_q4_f8_mapping.json",
+      "sha256": "81e6f5602153f74fdd1c509636a470c9682d242ea84daba6cb1f2f4c94ba1c8d",
+      "bytes": 2124
+    },
+    "tabdpt_v1_3_classifier_c16_r64_q4_f8_mapping.json": {
+      "path": "models/classifier/64_4_8/hailo10h/tabdpt_v1_3_classifier_c16_r64_q4_f8_mapping.json",
+      "sha256": "4870f6e3c99dc91f50a748163697398879f840d127e5054d0fc126b509a1e8c6",
+      "bytes": 2128
+    },
+    "tabdpt_v1_3_regressor_r64_q4_f8_mapping.json": {
+      "path": "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_mapping.json",
+      "sha256": "284ec5105dd2919fdb92b6084988618dd308cbf170ba8b88d11715a4abec0050",
+      "bytes": 3043
+    },
+    "tabdpt_v1_3_classifier_c16_r128_q4_f16_mapping.json": {
+      "path": "models/classifier/128_4_16/hailo10h/tabdpt_v1_3_classifier_c16_r128_q4_f16_mapping.json",
+      "sha256": "0ff858b7dd858fd9710420886982cda158053c7a9dc10452e8ecf20c933db71b",
+      "bytes": 2165
+    },
+    "tabdpt_v1_3_regressor_r64_q4_f8_airfoil_mapping.json": {
+      "path": "models/regressor/64_4_8/hailo10h/tabdpt_v1_3_regressor_r64_q4_f8_airfoil_mapping.json",
+      "sha256": "1b1eed586260879fb2666cd064f10a125ca07cf17cc839b4ed661d17abd4c020",
+      "bytes": 2906
     }
   }
 }

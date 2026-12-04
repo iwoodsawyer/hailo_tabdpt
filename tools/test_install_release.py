@@ -2,63 +2,57 @@ import hashlib
 from pathlib import Path
 import tempfile
 import unittest
-import zipfile
 
-from install_release import install_archive
-from package_release import GROUPS
+from install_release import install_assets
+from package_release import RELEASE_FILES
 
 
 class ReleaseInstallationTests(unittest.TestCase):
-    def build(self, directory, name="classifier/models/example.onnx"):
-        path = directory / "models.zip"
+    def build(self, directory):
+        path = directory / "example.hef"
         content = b"model fixture"
-        with zipfile.ZipFile(path, "w") as archive:
-            archive.writestr(name, content)
-        metadata = {path.name: {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                               "files": {name: {"sha256": hashlib.sha256(content).hexdigest(),
-                                                "bytes": len(content)}}}}
+        path.write_bytes(content)
+        metadata = {path.name: {"path": "models/classifier/example.hef",
+                               "sha256": hashlib.sha256(content).hexdigest(),
+                               "bytes": len(content)}}
         return path, metadata
 
     def test_install_and_preserve_different_existing_file(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             path, metadata = self.build(root)
-            install_archive(path, root, metadata)
-            target = root / "classifier" / "models" / "example.onnx"
+            install_assets([path], root, metadata)
+            target = root / "models" / "classifier" / path.name
             self.assertEqual(target.read_bytes(), b"model fixture")
+            install_assets([path], root, metadata)
             target.write_bytes(b"user model")
             with self.assertRaises(FileExistsError):
-                install_archive(path, root, metadata)
+                install_assets([path], root, metadata)
             self.assertEqual(target.read_bytes(), b"user model")
 
     def test_reject_path_traversal(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            path, metadata = self.build(root, "../outside.onnx")
-            with self.assertRaisesRegex(ValueError, "Unsafe archive path"):
-                install_archive(path, root, metadata)
+            path, metadata = self.build(root)
+            metadata[path.name]["path"] = "models/../../example.hef"
+            with self.assertRaisesRegex(ValueError, "Unsafe asset path"):
+                install_assets([path], root, metadata)
 
-    def test_reject_checksum_mismatch(self):
+    def test_reject_checksum_mismatch_before_installing_any_file(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             path, metadata = self.build(root)
-            metadata[path.name]["sha256"] = "0" * 64
-            with self.assertRaisesRegex(ValueError, "Archive checksum mismatch"):
-                install_archive(path, root, metadata)
+            other = root / "other.hef"
+            other.write_bytes(b"bad")
+            metadata[other.name] = {"path": "models/other.hef", "bytes": 3, "sha256": "0" * 64}
+            with self.assertRaisesRegex(ValueError, "Asset checksum mismatch"):
+                install_assets([path, other], root, metadata)
+            self.assertFalse((root / "models").exists())
 
-    def test_onnx_archives_partition_models_by_shape(self):
-        onnx_archives = {name: members for name, members in GROUPS.items()
-                         if name.startswith("tabdpt-onnx-")}
-        all_models = []
-        for name, members in onnx_archives.items():
-            shape = name.removeprefix("tabdpt-onnx-").removesuffix(".zip")
-            models = [member for member in members if member.endswith(".onnx")]
-            self.assertTrue(models)
-            self.assertTrue(all(f"/{shape}/onnx/" in member for member in models))
-            for model in models:
-                self.assertIn(model + ".data", members)
-            all_models.extend(models)
-        self.assertEqual(len(all_models), len(set(all_models)))
+    def test_release_files_are_unique_hefs_and_mappings(self):
+        names = [Path(path).name for path in RELEASE_FILES]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertTrue(all(name.endswith((".hef", "_mapping.json")) for name in names))
 
 
 if __name__ == "__main__":

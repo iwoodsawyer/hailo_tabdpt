@@ -115,10 +115,12 @@ and CPU baseline. A saved mapping alone is not hardware verification.
 2. **Compiler:** Linux with licensed **Hailo DFC 5.4.0**, targeting `hailo10h`.
    The verified compiler environment used Python 3.12. Install/activate it
    according to Hailo's instructions; no proprietary wheels are provided.
-3. **Hardware runtime:** HailoRT **5.4.0**, compatible driver/firmware, and
-   Hailo-10H. Python hardware evaluation scripts use a HailoRT Python
-   environment. MATLAB examples instead use a native HailoRT C++ MEX and
-   ONNX Runtime .NET for CPU; see [README.md](README.md) for setup.
+3. **Hardware runtime:** HailoRT **5.4.0** was used for the original
+   benchmarks; the released HEFs were also tested with HailoRT and firmware
+   **5.5.0**. Python hardware evaluation scripts use a matching HailoRT Python
+   environment. MATLAB examples instead use a native HailoRT C++ MEX built
+   against the installed SDK and ONNX Runtime .NET for CPU; see
+   [README.md](README.md) for setup.
 
 Do not merge the export dependency stack into the DFC environment.
 Compiler runs can take hours and several GiB of memory. Run stages sequentially

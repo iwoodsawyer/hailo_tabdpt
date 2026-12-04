@@ -107,9 +107,10 @@ that choice. GPU inference uses CUDA device 0 with TF32 disabled, and reports
 an error if no model operations execute on the GPU. ONNX Runtime may still run
 unsupported individual operations on CPU.
 
-For Hailo or auto selection, install HailoRT 5.4.0 driver, firmware and
-Windows C++ SDK, connect a Hailo-10H, and select a supported Microsoft C++
-compiler. From the repository root in MATLAB:
+For Hailo or auto selection, install HailoRT 5.4.0 or 5.5.0 with matching
+driver, firmware and Windows C++ SDK, connect a Hailo-10H, and select a
+supported Microsoft C++ compiler. Rebuild the MEX after changing HailoRT
+versions. From the repository root in MATLAB:
 
 ```matlab
 addpath("matlab");
@@ -170,6 +171,10 @@ evaluation row pools are disjoint. Energy splitting is by identical selected
 five-feature design groups, preventing omitted-feature variants from leaking
 across training/validation/test pools. Nearest-reference selection was chosen
 on validation, not the test set.
+
+All released HEFs, compiled with DFC 5.4.0, were also tested on HailoRT and
+Hailo-10H firmware 5.5.0 using 128 held-out tasks per model. The recorded
+benchmark metrics matched the earlier results at the precision shown here.
 
 The HEFs are quantized and calibrated for these experimental input domains.
 Other datasets require appropriate input mapping and generally representative
